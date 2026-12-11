@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MG53-Studio — Игровая студия</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    background: #09090b;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px 7%;
+    background: #101014;
+    border-bottom: 1px solid #282828;
+}
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 5px;
+}
+.logo span {
+    color: #e52b40;
+}
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+nav a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 14px;
+}
+nav a:hover {
+    color: #e52b40;
+}
+.hero {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    background: radial-gradient(
+        ellipse at center,
+        #390e17 0%,
+        #100b10 45%,
+        #09090b 80%
+    );
+}
+.tag {
+    color: #e52b40;
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+.hero h1 {
+    font-size: clamp(48px, 10vw, 110px);
+    letter-spacing: 8px;
+    line-height: 1.2;
+    margin: 20px 0;
+}
+.hero p {
+    color: #aaa;
+    max-width: 650px;
+    font-size: 18px;
+}
+.button {
+    display: inline-block;
+    background: #c91f35;
+    color: white;
+    padding: 14px 30px;
+    margin-top: 30px;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+.button:hover {
+    background: #f02d46;
+    transform: translateY(-3px);
+}
+section {
+    padding: 90px 8%;
+    scroll-margin-top: 100px;
+}
+h2 {
+    font-size: 36px;
+    margin-bottom: 25px;
+}
+.description {
+    color: #aaa;
+    max-width: 850px;
+}
+.game-card {
+    background: linear-gradient(135deg, #241018, #141418);
+    border: 1px solid #38232a;
+    border-radius: 12px;
+    padding: 40px;
+}
+.game-card h3 {
+    font-size: 32px;
+    margin: 15px 0;
+}
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 30px;
+}
+.feature {
+    padding: 22px;
+    background: #17171c;
+    border: 1px solid #29292f;
+    border-radius: 8px;
+}
+.roadmap {
+    border-left: 2px solid #38383d;
+    padding-left: 25px;
+}
+.stage {
+    position: relative;
+    background: #141418;
+    padding: 25px;
+    border: 1px solid #29292f;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+.stage::before {
+    content: "";
+    position: absolute;
+    left: -33px;
+    top: 30px;
+    width: 14px;
+    height: 14px;
+    background: #555;
+    border-radius: 50%;
+}
+.stage.active::before {
+    background: #e52b40;
+    box-shadow: 0 0 15px #e52b40;
+}
+.stage p {
+    color: #aaa;
+    margin-top: 8px;
+}
+.status {
+    display: inline-block;
+    color: #aaa;
+    font-size: 12px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+.active .status {
+    color: #ff5366;
+}
+footer {
+    text-align: center;
+    color: #777;
+    padding: 40px 20px;
+    border-top: 1px solid #252525;
+}
+.reveal {
+    animation: appear 1s ease;
+}
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">MG53 <span>Studio</span></div>
+    <nav>
+        <a href="#home">Главная</a>
+        <a href="#games">Игры</a>
+        <a href="#roadmap">Разработка</a>
+        <a href="#news">Новости</a>
+        <a href="#about">О студии</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <div class="tag">НЕЗАВИСИМАЯ ИГРОВАЯ СТУДИЯ</div>
+    <h1>MG53-Studio</h1>
+    <p>Создаём миры, которые невозможно забыть.
+    Истории, атмосфера и эмоции за пределами привычного.</p>
+    <a class="button" href="#games">Наши игры</a>
+</div>
+
+<section id="games">
+    <h2>Наши игры</h2>
+    <div class="game-card">
+        <div class="tag">В РАЗРАБОТКЕ</div>
+        <h3>Секретный проект</h3>
+        <p class="description">
+            Психологический хоррор с элементами головоломок.
+            Главный герой оказывается заперт в неизвестном
+            здании. За каждым его действием наблюдают.
+            Исследуйте комнаты, находите скрытые предметы,
+            решайте загадки и попытайтесь выбраться.
+            Но помните: кто-то всегда следит за вами.
+        </p>
+        <div class="features">
+            <div class="feature">Психологический хоррор</div>
+            <div class="feature">Сложные головоломки</div>
+            <div class="feature">Исследование локаций</div>
+            <div class="feature">Таинственный сюжет</div>
+        </div>
+    </div>
+</section>
+
+<section id="roadmap">
+    <div class="tag">ROADMAP</div>
+    <h2>План разработки</h2>
+    <div class="roadmap">
+
+        <div class="stage active">
+            <div class="status">В разработке</div>
+            <h3>01 — Концепция и сюжет</h3>
+            <p>Создание истории, персонажей и игровой атмосферы.</p>
+        </div>
+
+        <div class="stage active">
+            <div class="status">В разработке</div>
+            <h3>02 — Игровые локации</h3>
+            <p>Создание комнат, коридоров и интерактивных объектов.</p>
+        </div>
+
+        <div class="stage active">
+            <div class="status">В разработке</div>
+            <h3>03 — Игровые механики</h3>
+            <p>Инвентарь, ключи доступа, предметы и головоломки.</p>
+        </div>
+
+        <div class="stage">
+            <div class="status">Запланировано</div>
+            <h3>04 — Звук и визуальные эффекты</h3>
+            <p>Освещение, музыка, озвучка и атмосфера ужаса.</p>
+        </div>
+
+        <div class="stage">
+            <div class="status">Запланировано</div>
+            <h3>05 — Демоверсия</h3>
+            <p>Подготовка первой публичной версии игры.</p>
+        </div>
+
+        <div class="stage">
+            <div class="status">Запланировано</div>
+            <h3>06 — Тестирование</h3>
+            <p>Исправление ошибок и оптимизация.</p>
+        </div>
+
+        <div class="stage">
+            <div class="status">Запланировано</div>
+            <h3>07 — Релиз</h3>
+            <p>Официальный выход игры. Дата пока не объявлена.</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="news">
+    <h2>Новости разработки</h2>
+    <div class="stage">
+        <div class="tag">ДНЕВНИК РАЗРАБОТКИ #001</div>
+        <h3>Начало нашего пути</h3>
+        <p>Мы работаем над первым игровым проектом VIIV GAME.
+        Здесь будут публиковаться новости, скриншоты
+        и информация о ходе разработки.</p>
+    </div>
+</section>
+
+<section id="about">
+    <h2>О студии</h2>
+    <p class="description">
+        MG53-Studio — независимая игровая студия,
+        ориентированная на создание атмосферных игр
+        с интересными историями, уникальными механиками
+        и запоминающимися игровыми мирами.
+    </p>
+</section>
+
+<footer>
+    <div class="logo">MG53 <span>Studio</span></div>
+    <p>© 2026 MG53-Studio. Все права защищены.</p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('reveal');
+            observer.unobserve(entry.target);
+        }
+    });
+});
+document.querySelectorAll('section').forEach(section => {
+    observer.observe(section);
+});
+</script>
+
+</body>
+</html>
